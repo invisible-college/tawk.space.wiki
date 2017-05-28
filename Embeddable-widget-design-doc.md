@@ -1,7 +1,6 @@
 ```coffeescript
 TAWK
-  id: 'unique_id_for_midnight_scholar_in_space_foo',
-  name: 'Midnight Scholar',
+  id: 'unique_id_in_space_foo',
   space: 'foo'
   pub: {
     video: true,
@@ -10,6 +9,8 @@ TAWK
 
 for streamid in sb['tawk/foo/streamids']:
   VIDEO
-    src: sb['tawk/foo/streams/' + streamid]
+    src: sb['tawk/foo/streams/' + streamid].url
   VOLUME_BAR
+    width: '2px'
+    height: sb['tawk/foo/streams/' + streamid].volume
 ```
