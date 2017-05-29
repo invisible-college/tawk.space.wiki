@@ -21,7 +21,7 @@ for conn in sb['tawk/foo/connections']:
 The TAWK widget establishes "presence" in a space, with support for publishing audio and video streams. Note that it is different than the high-level TAWK_UI widget, which will include most of the functionality in https://tawk.space (groups, mute button, scratch space, etc). This is a lower-level widget intended for folks who want to make their own UI around audio/video chat. Here is a description of its parameters:
 
 ### space (string, required)
-Specifies a video chat room where all participants can access each others' ids and streams. Spaces are not discoverable -- there is no way to list all available spaces. This means creating a random space is equivalent to a private chat. Applications are recommended to prefix their spaces with an application name to prevent collisions with https://tawk.space (e.g. "considerit-landing-page"). This space corresponds to the path on https://tawk.space/<space>.
+Specifies a video chat room where all participants can access each others' ids and streams. Spaces are not discoverable -- there is no way to list all available spaces. This means creating a random space is equivalent to a private chat. Applications are recommended to prefix their spaces with an application name to prevent collisions with https://tawk.space (e.g. "considerit-foo" does not conflict with "https://tawk.space/foo"). This space corresponds to the path on https://tawk.space/<space>.
 
 ### id (string, optional, default=random string)
 Any string that is unique for the given space. This id is used to identify a "presence" in the space, which includes properties such as the audio/video stream and volume. This parameter is exposed so that applications know which id corresponds to their client.
@@ -31,3 +31,7 @@ Whether to publish audio and/or video to space. Notes:
 - Specifying neither is fine (this is the default). The user still has a presence in the space, so others in the space can see that they are publishing neither audio nor video.
 - We will only request camera/mic permissions as needed. Audio-only chat will not turn the camera light on.
 - These can be changed at any time to publish/unpublish a particular stream.
+- In the future this will be expanded to support screen sharing
+
+## Exported state (sb['tawk/<space>/connections'])
+This exported state is entirely independent of the TAWK widget.
