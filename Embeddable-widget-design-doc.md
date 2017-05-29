@@ -1,13 +1,12 @@
-# Start with example usage
+# Example Usage
 
 ```coffeescript
 TAWK
-  id: 'unique_id_in_space_foo',
   space: 'foo'
-  pub: {
-    video: true,
-    audio: true,
-  }
+  id: 'unique_id_in_space_foo'
+  pub:
+    video: true
+    audio: true
 
 for conn in sb['tawk/foo/connections']:
   VIDEO
@@ -17,3 +16,12 @@ for conn in sb['tawk/foo/connections']:
       width: '10px'
       height: conn.volume
 ```
+
+## TAWK widget
+The TAWK widget establishes "presence" in a space, with support for publishing audio and video streams. Here is a description of its parameters:
+
+### space (string, required)
+All
+
+### id (string, optional)
+Any string that is unique for the given space.
