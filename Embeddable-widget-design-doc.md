@@ -28,10 +28,12 @@ Any string that is unique for the given space. This id is used to identify a "pr
 
 ### pub ({audio = false, video = false}, optional, default={})
 Whether to publish audio and/or video to space. Notes:
-- Specifying neither is fine (this is the default). The user still has a presence in the space, so others in the space can see that they are publishing neither audio nor video.
+- Specifying neither is fine (this is the default).
 - We will only request camera/mic permissions as needed. Audio-only chat will not turn the camera light on.
 - These can be changed at any time to publish/unpublish a particular stream.
 - In the future this will be expanded to support screen sharing
 
-## Exported state (sb['tawk/<space>/connections'])
-This exported state is entirely independent of the TAWK widget.
+## Exported state (`sb['tawk/<space>/**']`)
+This exported state is entirely independent of the TAWK widget. While the TAWK widget is used to publish streams, this API is used to subscribe to streams. Here is an overview of the API:
+
+### `sb['tawk/<space>/connections']`
