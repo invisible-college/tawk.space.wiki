@@ -1,3 +1,5 @@
+# Start with example usage
+
 ```coffeescript
 TAWK
   id: 'unique_id_in_space_foo',
@@ -7,10 +9,11 @@ TAWK
     audio: true,
   }
 
-for streamid in sb['tawk/foo/streamids']:
+for conn in sb['tawk/foo/connections']:
   VIDEO
-    src: sb['tawk/foo/streams/' + streamid].url
-  VOLUME_BAR
-    width: '2px'
-    height: sb['tawk/foo/streams/' + streamid].volume
+    srcObject: conn.srcObject
+  if conn.audio # not muted
+    VOLUME_BAR
+      width: '10px'
+      height: conn.volume
 ```
