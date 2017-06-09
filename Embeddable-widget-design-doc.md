@@ -8,7 +8,8 @@ TAWK
     video: true
     audio: true
 
-for conn in sb['tawk/foo/connections']:
+for connid in sb['tawk/foo/connections']:
+  conn = sb['tawk/foo/connections/' + connid]
   VIDEO
     srcObject: conn.srcObject
   if conn.audio # not muted
@@ -34,6 +35,23 @@ Whether to publish audio and/or video to space. Notes:
 - In the future this will be expanded to support screen sharing
 
 ## Exported state (`sb['tawk/<space>/**']`)
-This exported state is entirely independent of the TAWK widget. While the TAWK widget is used to publish streams, this API is used to subscribe to streams. Here is an overview of the API:
+This exported state is entirely independent of the TAWK widget -- you don't need to use the TAWK widget . While the TAWK widget is used to publish streams, this API is used to subscribe to streams. Here is an overview of the API:
 
 ### `sb['tawk/<space>/connections']`
+An array of publisher ids in no particular order.
+
+### `sb['tawk/<space>/connections/*']`
+An object with properties of the media streams:
+
+```
+{
+  // Whether publisher is publishing audio
+  audio: true/false,
+  // Whether publisher is publishing video
+  video: true/false,
+  // MediaStream object useful for audio/video tags
+  srcObject: MediaStream,
+  // Audio volume as measured on the receiver side
+  volume: float,
+}
+```
