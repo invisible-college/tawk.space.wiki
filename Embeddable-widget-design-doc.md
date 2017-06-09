@@ -1,3 +1,5 @@
+This document lays out a proposal for a statebus-y audio/video sharing API.
+
 # Proposed API (Requirements)
 
 ```coffeescript
@@ -55,6 +57,8 @@ An object with properties of the media streams:
   volume: float,
 }
 ```
+
+Note that media streams are only downloaded when its state is fetched, and are unsubscribed when its state is forgotten.
 
 # Detailed Design
 TODO after getting signoff on API.
