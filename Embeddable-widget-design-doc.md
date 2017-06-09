@@ -1,4 +1,4 @@
-# Example Usage
+# Proposed API (Requirements)
 
 ```coffeescript
 TAWK
@@ -38,9 +38,9 @@ Whether to publish audio and/or video to space. Notes:
 This exported state is entirely independent of the TAWK widget -- you don't need to use the TAWK widget . While the TAWK widget is used to publish streams, this API is used to subscribe to streams. Here is an overview of the API:
 
 ### `sb['tawk/<space>/connections']`
-An array of publisher ids in no particular order.
+An array of publisher ids in no particular order. This is the id from the TAWK widget.
 
-### `sb['tawk/<space>/connections/*']`
+### `sb['tawk/<space>/connections/<connid>']`
 An object with properties of the media streams:
 
 ```
@@ -55,3 +55,6 @@ An object with properties of the media streams:
   volume: float,
 }
 ```
+
+# Detailed Design
+TODO after getting signoff on API.
