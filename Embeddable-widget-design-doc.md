@@ -3,12 +3,9 @@ This document lays out a proposal for a statebus-y audio/video sharing API.
 # Proposed API (Requirements)
 
 ```coffeescript
-TAWK
-  space: 'foo'
-  id: 'unique_id_in_space_foo'
-  pub:
-    video: true
-    audio: true
+sb['tawk/foo/unique_id_in_space_foo'] =
+  video: true
+  audio: true
 
 for connid in sb['tawk/foo/connections']:
   conn = sb['tawk/foo/connections/' + connid]
@@ -20,8 +17,8 @@ for connid in sb['tawk/foo/connections']:
       height: conn.volume
 ```
 
-## TAWK widget
-The TAWK widget establishes "presence" in a space, with support for publishing audio and video streams. Note that it is different than the high-level TAWK_UI widget, which will include most of the functionality in https://tawk.space (groups, mute button, scratch space, etc). This is a lower-level widget intended for folks who want to make their own UI around audio/video chat. Here is a description of its parameters:
+## Publishing a stream: sb['tawk/<space>/connections/<id>'] = {video, audio}
+Saving this state establishes "presence" in a space, with support for publishing audio and video streams. Note that it is different than the high-level TAWK_UI widget, which will include most of the functionality in https://tawk.space (groups, mute button, scratch space, etc). This is the underlying state API intended for folks who want to make their own UI around audio/video chat. Here is a description of its parameters:
 
 ### space (string, required)
 Specifies a video chat room where all participants can access each others' ids and streams. Spaces are not discoverable -- there is no way to list all available spaces. This means creating a random space is equivalent to a private chat. Applications are recommended to prefix their spaces with an application name to prevent collisions with https://tawk.space (e.g. "considerit-foo" does not conflict with "https://tawk.space/foo"). This space corresponds to the path on https://tawk.space/<space>.
@@ -29,7 +26,7 @@ Specifies a video chat room where all participants can access each others' ids a
 ### id (string, optional, default=random string)
 Any string that is unique for the given space. This id is used to identify a "presence" in the space, which includes properties such as the audio/video stream and volume. This parameter is exposed so that applications know which id corresponds to their client.
 
-### pub ({audio = false, video = false}, optional, default={})
+### Value: {audio = false, video = false}
 Whether to publish audio and/or video to space. Notes:
 - Specifying neither is fine (this is the default).
 - We will only request camera/mic permissions as needed. Audio-only chat will not turn the camera light on.
