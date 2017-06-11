@@ -3,10 +3,12 @@ This document lays out a proposal for a statebus-y audio/video sharing API.
 # Proposed API (Requirements)
 
 ```coffeescript
-sb['tawk/foo/unique_id_in_space_foo'] =
+# Publish audio/video to space "foo" under id "unique_id"
+sb['tawk/foo/unique_id'] =
   video: true
   audio: true
 
+# Display all published streams in space foo
 for connid in sb['tawk/foo/connections']:
   conn = sb['tawk/foo/connections/' + connid]
   VIDEO
