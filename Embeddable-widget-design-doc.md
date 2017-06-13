@@ -69,12 +69,12 @@ I designed two types of state:
   - **Streams** of audio and video: `tawk/stream/<random_id>`
   - **Spaces** of streams: `tawk/space/<space_name>`
 
+## Streams
 ```coffeescript
-# *** Streams ***
 # Access your stream with your info at /my_stream
 sb['tawk/my_stream']
 => {
-   key: 'tawk/stream/a72jsafj,
+   key: 'tawk/stream/a72jsafj',
    volume: .24,
    publishing_audio: true,
    publishing_video: true,
@@ -88,8 +88,9 @@ sb['tawk/my_stream'].publishing_video = false
 # You can publish your stream at any set of spaces you want
 sb['tawk/my_stream'].in_spaces.push(sb['tawk/space/floofy'])   # These commands are equivalent
 sb['tawk/space/floofy'].publishing = true                      # These commands are equivalent
-
-# *** Spaces ***
+```
+## Spaces
+```coffeescript
 # Space state looks like:
 {
    key: 'tawk/space/<space>',
