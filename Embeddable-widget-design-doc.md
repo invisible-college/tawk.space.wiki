@@ -61,3 +61,69 @@ Note that media streams are only downloaded when its state is fetched, and are u
 
 # Detailed Design
 TODO after getting signoff on API.
+
+# Draft v2 (mike's)
+I removed each user's ID, because it seemed unnecessary.
+
+I designed two types of state:
+  - **Streams** of audio and video: `tawk/stream/<random_id>`
+  - **Spaces** of streams: `tawk/space/<space_name>`
+
+```coffeescript
+# *** Streams ***
+# Access your stream with your info at /my_stream
+sb['tawk/my_stream']
+=> {
+   key: 'tawk/stream/a72jsafj,
+   volume: .24,
+   publishing_audio: true,
+   publishing_video: true,
+   in_spaces: [{_key: 'tawk/space/<space>'}, {_key: 'tawk/space/floofy'}]
+}
+
+# You can mute video or audio on your stream
+sb['tawk/my_stream'].publishing_audio = true
+sb['tawk/my_stream'].publishing_video = false
+
+# You can publish your stream at any set of spaces you want
+sb['tawk/my_stream'].in_spaces.push(sb['tawk/space/floofy'])   # These commands are equivalent
+sb['tawk/space/floofy'].publishing = true                      # These commands are equivalent
+
+# *** Spaces ***
+# Space state looks like:
+{
+   key: 'tawk/space/<space>',
+   publishing: true,                        # The user can publish to any set of spaces
+   streams: [
+      {
+         # key: 'tawk/stream/a72jsafj',     # We might not need a separate key per stream yet
+         publishing_audio: false,
+         publishing_video: false,
+         video_url: '...',                  # This goes into VIDEO srcObject
+         volume: .25,
+         user: 'karthik'                    # Alternatively, this could point to a user object
+         in_spaces: [{_key: 'tawk/space/<space>'}, {_key: 'tawk/space/floofy'}]
+      }
+      ...
+   ]
+}
+
+# Rendering HTML for a space
+for stream in sb['tawk/space/<space>'].streams
+  VIDEO
+    srcObject: stream.video_url
+  if not stream.audio_muted
+    VOLUME_BAR
+      width: '10px'
+      height: stream.volume
+```
+
+### Spaces: `tawk/space/<space_name>`
+This space will be visible at `https://tawk.space/<space_name>`.  There is no way to list all spaces; which means you can choose a random string to create a private chat.
+
+Note that media streams are only downloaded when its state is fetched, and are unsubscribed when its state is forgotten.
+
+## Critique of v2 (mike's)
+- This lets you publish a stream to multiple spaces.  Is that good?  I think it's actually bad.
+
+So in the next draft, we should probably change `stream.in_spaces` to `stream.space`—a single space.
