@@ -118,9 +118,7 @@ for stream in sb['tawk/space/<space>'].streams
       width: '10px'
       height: stream.volume
 ```
-
-### Spaces: `tawk/space/<space_name>`
-This space will be visible at `https://tawk.space/<space_name>`.  There is no way to list all spaces; which means you can choose a random string to create a private chat.
+The space `tawk/space/<space_name>` will be visible at `https://tawk.space/<space_name>`.  There is no way to list all spaces; which means you can choose a random string to create a private chat.
 
 Note that media streams are only downloaded when its state is fetched, and are unsubscribed when its state is forgotten.
 
