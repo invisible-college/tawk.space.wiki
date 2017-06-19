@@ -73,9 +73,10 @@ I designed two types of state:
 ```coffeescript
 # Access your stream with your info at /my_stream
 sb['tawk/my_stream']
-=> {
+=> { 
    key: 'tawk/stream/a72jsafj',
    video_url: '...',
+   user: 'karthik',
    publishing_audio: true,
    publishing_video: true,
    volume: .24,
@@ -96,7 +97,7 @@ state['tawk/my_stream'].space = state['tawk/space/floofy']   # These commands ar
    key: 'tawk/space/<space>',
    streams: [
       {
-         # key: 'tawk/stream/a72jsafj',     # We might not need a separate key per stream yet
+         key: 'tawk/stream/a72jsafj',       # We might not need a separate key per stream yet
          video_url: '...',                  # This goes into VIDEO srcObject
          publishing_audio: false,
          publishing_video: false,
