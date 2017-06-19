@@ -78,23 +78,21 @@ sb['tawk/my_stream']
    volume: .24,
    publishing_audio: true,
    publishing_video: true,
-   in_spaces: [{_key: 'tawk/space/<space>'}, {_key: 'tawk/space/floofy'}]
+   space: {_key: 'tawk/space/floofy'}
 }
 
 # You can mute video or audio on your stream
-sb['tawk/my_stream'].publishing_audio = true
-sb['tawk/my_stream'].publishing_video = false
+state['tawk/my_stream'].publishing_audio = true
+state['tawk/my_stream'].publishing_video = false
 
 # You can publish your stream at any set of spaces you want
-sb['tawk/my_stream'].in_spaces.push(sb['tawk/space/floofy'])   # These commands are equivalent
-sb['tawk/space/floofy'].publishing = true                      # These commands are equivalent
+state['tawk/my_stream'].space = state['tawk/space/floofy']   # These commands are equivalent
 ```
 ## Spaces
 ```coffeescript
 # Space state looks like:
 {
    key: 'tawk/space/<space>',
-   publishing: true,                        # The user can publish to any set of spaces
    streams: [
       {
          # key: 'tawk/stream/a72jsafj',     # We might not need a separate key per stream yet
@@ -102,8 +100,8 @@ sb['tawk/space/floofy'].publishing = true                      # These commands 
          publishing_video: false,
          video_url: '...',                  # This goes into VIDEO srcObject
          volume: .25,
-         user: 'karthik'                    # Alternatively, this could point to a user object
-         in_spaces: [{_key: 'tawk/space/<space>'}, {_key: 'tawk/space/floofy'}]
+         user: 'karthik',                   # Alternatively, this could point to a user object
+         space: {_key: 'tawk/space/<space>'}
       }
       ...
    ]
@@ -121,8 +119,3 @@ for stream in sb['tawk/space/<space>'].streams
 The space `tawk/space/<space_name>` will be visible at `https://tawk.space/<space_name>`.  There is no way to list all spaces; which means you can choose a random string to create a private chat.
 
 Note that media streams are only downloaded when its state is fetched, and are unsubscribed when its state is forgotten.
-
-## Critique of v2 (mike's)
-- This lets you publish a stream to multiple spaces.  Is that good?  I think it's actually bad.
-
-So in the next draft, we should probably change `stream.in_spaces` to `stream.space`—a single space.
