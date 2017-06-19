@@ -75,9 +75,10 @@ I designed two types of state:
 sb['tawk/my_stream']
 => {
    key: 'tawk/stream/a72jsafj',
-   volume: .24,
+   video_url: '...',
    publishing_audio: true,
    publishing_video: true,
+   volume: .24,
    space: {_key: 'tawk/space/floofy'}
 }
 
@@ -96,9 +97,9 @@ state['tawk/my_stream'].space = state['tawk/space/floofy']   # These commands ar
    streams: [
       {
          # key: 'tawk/stream/a72jsafj',     # We might not need a separate key per stream yet
+         video_url: '...',                  # This goes into VIDEO srcObject
          publishing_audio: false,
          publishing_video: false,
-         video_url: '...',                  # This goes into VIDEO srcObject
          volume: .25,
          user: 'karthik',                   # Alternatively, this could point to a user object
          space: {_key: 'tawk/space/<space>'}
@@ -111,7 +112,7 @@ state['tawk/my_stream'].space = state['tawk/space/floofy']   # These commands ar
 for stream in sb['tawk/space/<space>'].streams
   VIDEO
     srcObject: stream.video_url
-  if not stream.audio_muted
+  if stream.publishing_audio
     VOLUME_BAR
       width: '10px'
       height: stream.volume
